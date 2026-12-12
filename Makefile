@@ -165,12 +165,12 @@ build-pandoc:
 	    --verbose \
 	    -f \
 	      "man" \
-	    -s \
-	      "$${PWD}/$${_file%.rst}" \
 	    -H \
 	      "$${PWD}/$${_file%.1.rst}.tags.html" \
 	    -H \
 	      "dark-mode.html" \
+	    -s \
+	      "$${PWD}/$${_file%.rst}" \
 	    -o \
 	      "$${PWD}/$${_file%.1.rst}.html" || \
 	  true; \
