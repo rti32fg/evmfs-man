@@ -26,10 +26,24 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
+.. meta::
+   :og:title: Ethereum Virtual Machine File System (EVMFS) reference clients manual pages
+.. meta::
+   :og:description: EVMFS manuals.
+.. meta::
+   :og:image: https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png
 
-=====================
-evmfs manual pages
-=====================
+==============================================================================
+Ethereum Virtual Machine File System (EVMFS) reference clients manual pages
+==============================================================================
+
+.. image:: https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png
+   :alt: EVMFS logo
+   :width: 500px
+   :align: center
+
+GNU Bash reference client manual
+==================================
 
 .. [1]  `evmfs`_
 .. [2]  `evmfs-get`_
@@ -37,9 +51,8 @@ evmfs manual pages
 .. [4]  `evmfs-status`_
 
 
-==========================
-evmfs.js manual pages
-==========================
+Javascript reference client manual pages
+==========================================
 
 .. [5]  `evmfs.js`_
 .. [6]  `evmfs.js.ccget`_
@@ -52,14 +65,20 @@ evmfs.js manual pages
 .. [13]  `evmfs.js.verify`_
 
 
+See also
+============
+
+.. [14]  `EVMFS documentation`_
+.. [15]  `EVMFS Github git repository`_
+
 Bugs
-====
+=======
 
 https://github.com/themartiancompany/evmfs/-/issues
 
 
 Copyright
-=========
+============
 
 Copyright Pellegrino Prevete. AGPL-3.0.
 
