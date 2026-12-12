@@ -231,8 +231,7 @@ build-gh-pages-pandoc:
 	  -H \
 	    "dark-mode.css" \
 	  -V \
-	    title: \
-	      "" \
+	    title="" \
 	  -s \
 	    "$${PWD}/index.temp.html" \
 	  -o \
