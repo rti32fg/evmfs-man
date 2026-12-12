@@ -152,7 +152,7 @@ build-docutils:
 	  "$${PWD}/index.rst" \
 	  "$${PWD}/index.html"; \
 
-build-docutils:
+build-pandoc:
 
 	cd \
 	  "build"; \
