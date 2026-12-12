@@ -68,6 +68,7 @@ build-man:
 	_GH_DOMAIN="https://$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
 	cp \
 	  $(MAN_FILES) \
+	  "variables.rst" \
 	  "build"; \
 	if [[ "$(_GITHUB_NS)" != ""  ]]; then \
 	  sed \
@@ -126,6 +127,7 @@ build-gh-pages:
 	  build; \
 	rm \
 	  -vrf \
+	  "dark-mode.html" \
 	  "$${PWD}/"*.1 \
 	  "$${PWD}/"*".1.rst" \
 	  "$${PWD}/"*".rst"; \
