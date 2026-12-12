@@ -27,6 +27,7 @@
    If not, see <https://www.gnu.org/licenses/>.
 
 .. role:: man(strong)
+.. role:: command(strong)
 .. role:: subcommand(strong)
 
 ===============
@@ -43,7 +44,7 @@ Ethereum Virtual Machine File System
 Synopsis
 ========
 
-evmfs.js *[options]* *command* *[files]*
+:command:`evmfs.js` *[options]* *command* *[files]*
 
 
 Description
@@ -60,7 +61,7 @@ blockchain networks.
 Commands
 =========
 
-:subcommand: `get` *[uri]*
+:subcommand:`get` *[uri]*
 
   Downloads the resource at the input 'evmfs://...' URI.
   The *-o* (*--output-file*) must be provided with
@@ -68,13 +69,13 @@ Commands
   the computer and do not print it on standard output.
 
 
-*publish* *[path]*
+:subcommand:`publish` *[path]*
 
   Publishes the input files on the Ethereum Virtual
   Machine File System.
 
 
-*status* ( *[path-or-uri]* )
+:subcommand:`status` ( *[path-or-uri]* )
 
   Without arguments it returns information about
   data managed by the client,
