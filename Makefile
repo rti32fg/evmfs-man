@@ -68,7 +68,6 @@ build-man:
 	_GH_DOMAIN="https://$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
 	cp \
 	  $(MAN_FILES) \
-	  "index.rst" \
 	  "build"; \
 	if [[ "$(_GITHUB_NS)" != ""  ]]; then \
 	  sed \
@@ -89,7 +88,11 @@ build-man:
 build-gh-pages:
 
 	make \
-	  "build-man"
+	  "build-man"; \
+	cp \
+	  "index.rst" \
+	  *".tags.html" \
+	  "build"; \
 	git \
 	  init \
 	    "build" \
@@ -158,6 +161,7 @@ build-pandoc:
 	  "build"; \
 	for _file in $(MAN_FILES); do \
 	  pandoc \
+	    --verbose \
 	    -f \
 	      "man" \
 	    -s \
@@ -171,16 +175,15 @@ build-pandoc:
 	  true; \
 	done; \
 	pandoc \
+	  --verbose \
 	  -f \
 	    "rst" \
-	  -s \
-	    "$${PWD}/index.rst" \
 	  -H \
 	    "$${PWD}/index.tags.html" \
 	  -H \
 	    "dark-mode.html" \
-	  -V \
-	    title:"" \
+	  -s \
+	    "$${PWD}/index.rst" \
 	  -o \
 	    "$${PWD}/index.html"
 
