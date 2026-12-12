@@ -197,7 +197,8 @@ build-gh-pages-pandoc:
 	      -mandoc \
 	      -T \
 	        "html" > \
-	    "${PWD}/$${_file%.1.rst}.temp.html"; \
+	    "$${PWD}/$${_file%.1.rst}.temp.html" || \
+	  true; \
 	  pandoc \
 	    --verbose \
 	    -f \
