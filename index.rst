@@ -26,6 +26,8 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
+:lang: en-US
+
 ==============================================================================
 Ethereum Virtual Machine File System (EVMFS) reference clients manual pages
 ==============================================================================

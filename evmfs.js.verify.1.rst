@@ -20,22 +20,23 @@
    You should have received a copy of the GNU Affero General Public License
    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+:lang: en-US
 
-==============
-evmfs-get
-==============
+===================
+evmfs.js.verify
+===================
 
 --------------------------------------------------------
-Ethereum Virtual Machine File System download program
+Ethereum Virtual Machine File System chunk verifier
 --------------------------------------------------------
-:Version: evmfs-get |version|
+:Version: evmfs.js.verify |version|
 :Manual section: 1
 
 
 Synopsis
 ========
 
-evmfs-get *[options]* *-o* *output-file* *address*
+evmfs.js.verify *[options]* *-o* *output-file* *address*
 
 
 Description
