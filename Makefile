@@ -91,7 +91,7 @@ build-gh-pages:
 	  "build-man"; \
 	cp \
 	  "index.rst" \
-	  *".tags.html" \
+	  *".html" \
 	  "build"; \
 	git \
 	  init \
