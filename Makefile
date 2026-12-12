@@ -167,7 +167,8 @@ build-pandoc:
 	    -H \
 	      "dark-mode.html" \
 	    -o \
-	      "$${PWD}/$${_file%.1.rst}.html"; \
+	      "$${PWD}/$${_file%.1.rst}.html" || \
+	  true; \
 	done; \
 	pandoc \
 	  -f \
