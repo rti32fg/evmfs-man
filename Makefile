@@ -77,7 +77,7 @@ build-man:
 	    "build/variables.rst"; \
 	fi; \
 	make \
-	  build-man-pandoc
+	  build-man-docutils
 
 build-man-docutils:
 
@@ -100,6 +100,8 @@ build-man-pandoc:
 	for _file in $(MAN_FILES); do \
 	  pandoc \
 	    --verbose \
+	    -M \
+	      "en" \
 	    -f \
 	      "rst" \
 	    -t \
@@ -153,6 +155,7 @@ build-gh-pages:
 	rm \
 	  -vrf \
 	  "dark-mode.css" \
+	  *"tags.html" \
 	  "$${PWD}/"*.1 \
 	  "$${PWD}/"*".1.rst" \
 	  "$${PWD}/"*".rst"; \
@@ -188,10 +191,17 @@ build-gh-pages-pandoc:
 	cd \
 	  "build"; \
 	for _file in $(MAN_FILES); do \
+	  cat \
+	    "$${PWD}/$${_file%.rst}" | \
+	    groff \
+	      -mandoc \
+	      -T \
+	        "html" > \
+	    "${PWD}/$${_file%.1.rst}.temp.html"; \
 	  pandoc \
 	    --verbose \
 	    -f \
-	      "man" \
+	      "html" \
 	    -M \
 	      "en" \
 	    -H \
@@ -199,16 +209,21 @@ build-gh-pages-pandoc:
 	    -H \
 	      "dark-mode.css" \
 	    -s \
-	      "$${PWD}/$${_file%.rst}" \
+	      "$${PWD}/$${_file%.1.rst}.temp.html" \
 	    -o \
 	      "$${PWD}/$${_file%.1.rst}.html" || \
 	  true; \
+	  rm \
+	    -vrf \
+	    "$${PWD}/${{_file%.1.rst}.temp.html"; \
 	done; \
 	rst2html \
 	  "$${PWD}/index.rst" \
 	  "$${PWD}/index.temp.html"; \
 	pandoc \
 	  --verbose \
+	  -M \
+	    "en" \
 	  -f \
 	    "html" \
 	  -H \
