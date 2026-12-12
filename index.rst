@@ -31,8 +31,6 @@
 Ethereum Virtual Machine File System (EVMFS) reference clients manual pages
 ==============================================================================
 
-:lang: en-US
-
 .. image:: https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png
    :alt: EVMFS logo
    :width: 500px
