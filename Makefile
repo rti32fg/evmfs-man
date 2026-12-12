@@ -119,12 +119,12 @@ build-gh-pages:
 	true; \
 	make \
 	  build-pandoc; \
+	cd \
+	  build; \
 	rm \
 	  "$${PWD}/"*.1 \
 	  "$${PWD}/"*".1.rst" \
 	  "$${PWD}/"*".rst"; \
-	cd \
-	  "build"; \
 	git \
 	  add \
 	    *".html"; \
