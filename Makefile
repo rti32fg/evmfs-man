@@ -76,6 +76,11 @@ build-man:
 	    -i \
 	    "build/variables.rst"; \
 	fi; \
+	make \
+	  build-man-pandoc
+
+build-man-docutils:
+
 	cd \
 	  build; \
 	echo \
@@ -86,6 +91,25 @@ build-man:
 	    "$${PWD}/$${_file%.rst}"; \
 	done
 
+build-man-pandoc:
+
+	cd \
+	  build; \
+	echo \
+	  "$${PWD}"; \
+	for _file in $(MAN_FILES); do \
+	  pandoc \
+	    --verbose \
+	    -f \
+	      "rst" \
+	    -t \
+	      "man" \
+	    -s \
+	      "$${PWD}/$${_file}" \
+	    -o \
+	      "$${PWD}/$${_file%.rst}"; \
+	done
+
 build-gh-pages:
 
 	make \
@@ -93,6 +117,7 @@ build-gh-pages:
 	cp \
 	  "index.rst" \
 	  *".html" \
+	  *".css" \
 	  "build"; \
 	git \
 	  init \
@@ -122,12 +147,12 @@ build-gh-pages:
 	      "gh-pages" || \
 	true; \
 	make \
-	  build-pandoc; \
+	  build-gh-pages-pandoc; \
 	cd \
 	  build; \
 	rm \
 	  -vrf \
-	  "dark-mode.html" \
+	  "dark-mode.css" \
 	  "$${PWD}/"*.1 \
 	  "$${PWD}/"*".1.rst" \
 	  "$${PWD}/"*".rst"; \
@@ -141,7 +166,7 @@ build-gh-pages:
 	    -m \
 	    "Build manual pages."
 
-build-docutils:
+build-gh-pages-docutils:
 
 	cd \
 	  "build"; \
@@ -158,7 +183,7 @@ build-docutils:
 	  "$${PWD}/index.rst" \
 	  "$${PWD}/index.html"; \
 
-build-pandoc:
+build-gh-pages-pandoc:
 
 	cd \
 	  "build"; \
@@ -167,28 +192,36 @@ build-pandoc:
 	    --verbose \
 	    -f \
 	      "man" \
+	    -M \
+	      "en" \
 	    -H \
 	      "$${PWD}/$${_file%.1.rst}.tags.html" \
 	    -H \
-	      "dark-mode.html" \
+	      "dark-mode.css" \
 	    -s \
 	      "$${PWD}/$${_file%.rst}" \
 	    -o \
 	      "$${PWD}/$${_file%.1.rst}.html" || \
 	  true; \
 	done; \
+	rst2html \
+	  "$${PWD}/index.rst" \
+	  "$${PWD}/index.temp.html"; \
 	pandoc \
 	  --verbose \
 	  -f \
-	    "rst" \
+	    "html" \
 	  -H \
 	    "$${PWD}/index.tags.html" \
 	  -H \
-	    "dark-mode.html" \
+	    "dark-mode.css" \
 	  -s \
-	    "$${PWD}/index.rst" \
+	    "$${PWD}/index.temp.html" \
 	  -o \
-	    "$${PWD}/index.html"
+	    "$${PWD}/index.html" || \
+	true; \
+	rm \
+	  "$${PWD}/index.temp.html"
 
 install-doc:
 
