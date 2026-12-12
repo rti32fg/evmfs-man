@@ -125,6 +125,7 @@ build-gh-pages:
 	cd \
 	  build; \
 	rm \
+	  -vrf \
 	  "$${PWD}/"*.1 \
 	  "$${PWD}/"*".1.rst" \
 	  "$${PWD}/"*".rst"; \
