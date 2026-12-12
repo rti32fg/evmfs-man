@@ -215,7 +215,7 @@ build-gh-pages-pandoc:
 	  true; \
 	  rm \
 	    -vrf \
-	    "$${PWD}/${{_file%.1.rst}.temp.html"; \
+	    "$${PWD}/$${_file%.1.rst}.temp.html"; \
 	done; \
 	rst2html \
 	  "$${PWD}/index.rst" \

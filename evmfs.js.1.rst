@@ -53,35 +53,11 @@ network-indipendent file system running
 on Ethereum Virtual Machine (EVM) compatible
 blockchain networks.
 
-The Javascript implementation supersedes to the GNU Bash
-implementation while retaining retro-compatibility.
-The reasons are:
-
-  * The GNU Bash implementation uses
-    the *evmfs.js.\** commands under the hood.
-  
-  * The Javascript implementation works both
-    in a computer terminal and in a
-    browser console.
-  
-  * The Javascript implementation parses
-    word options (i.e. *--option* *value*).
-  
-  * The implementations are written same way
-    and they use the same programs or their
-    correspondent Javascript implementation
-    seamlessly.
-  
-  * The full Javascript implementation is currently
-    faster than 
-
-faster because with the Bash reference implementation
-is the Javascript
 
 Commands
 =========
 
-* *get* *[uri]*
+*get* *[uri]*
 
   Downloads the resource at the input 'evmfs://...' URI.
   The *-o* (*--output-file*) must be provided with
@@ -89,13 +65,13 @@ Commands
   the computer and do not print it on standard output.
 
 
-* *publish* *[path]*
+*publish* *[path]*
 
   Publishes the input files on the Ethereum Virtual
   Machine File System.
 
 
-* *status* ( *[path-or-uri]* )
+*status* ( *[path-or-uri]* )
 
   Without arguments it returns information about
   data managed by the client,
