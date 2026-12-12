@@ -155,35 +155,74 @@ LibEVM options
   address from user directory or custom
   deployment.
 
--d deployments-dir      Contracts deployments directory.
--n network              EVM network name (${_networks[*]}).
+
+-d deployments-dir, --deployments-dir dir
+
+  Contracts deployments directory.
+
+
+-n network, --network network
+
+  An EVM network name, chain ID (preferred)
+  or RPC url.
 
 
 Credentials options
 ====================
 
--N wallet-name          Wallet name.
--w wallet-path          Wallet path.
--p wallet-password      Wallet password.
--s wallet-seed          Wallet seed path.
--k api-key              Etherscan-like service key.
+-N wallet-name, --wallet-name name
+
+  Wallet name.
+
+
+-w wallet-path, --wallet-path path
+
+  Wallet path.
+
+
+-p wallet-password, --wallet-password path
+
+  Wallet password path.
+
+
+-s wallet-seed, --wallet-seed path
+
+Wallet seed path.
+
+
+-k api-key, --api-key path
+
+  Etherscan-like service key.
 
 
 Application options
 ====================
 
--W cache-dir            Location where to temporary store
-                        the downloaded resource chunks.
+-W cache-dir, --cache-dir path
 
--h                      This message.
--c                      Enable color output
--v                      Enable verbose output
+  Location where to temporary store
+  the program resource.
+
+
+-h, --help
+
+  Display help message.
+
+
+-c, --color
+
+  Enable color output.
+
+
+-v, --verbose
+
+  Enable verbose output.
 
 
 Bugs
 ====
 
-https://github.com/themartiancompany/evmfs/-/issues
+https://github.com/themartiancompany/evmfs.js/-/issues
 
 Copyright
 =========
