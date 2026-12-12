@@ -211,6 +211,8 @@ build-gh-pages-pandoc:
 	      "dark-mode.css" \
 	    -s \
 	      "$${PWD}/$${_file%.1.rst}.temp.html" \
+	    -V \
+	      maxwidth="80%" \
 	    -o \
 	      "$${PWD}/$${_file%.1.rst}.html" || \
 	  true; \
@@ -219,6 +221,7 @@ build-gh-pages-pandoc:
 	    "$${PWD}/$${_file%.1.rst}.temp.html"; \
 	done; \
 	rst2html \
+	  --initial-header-level=2 \
 	  "$${PWD}/index.rst" \
 	  "$${PWD}/index.temp.html"; \
 	pandoc \
@@ -233,6 +236,8 @@ build-gh-pages-pandoc:
 	    "dark-mode.css" \
 	  -V \
 	    title="" \
+	  -V \
+	    maxwidth="80%" \
 	  -s \
 	    "$${PWD}/index.temp.html" \
 	  -o \
