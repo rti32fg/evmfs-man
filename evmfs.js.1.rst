@@ -26,6 +26,9 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
+.. role:: man(strong)
+.. role:: subcommand(strong)
+
 ===============
 evmfs.js
 ===============
@@ -57,7 +60,7 @@ blockchain networks.
 Commands
 =========
 
-* *get* *[uri]*
+:subcommand: `get` *[uri]*
 
   Downloads the resource at the input 'evmfs://...' URI.
   The *-o* (*--output-file*) must be provided with
@@ -65,13 +68,13 @@ Commands
   the computer and do not print it on standard output.
 
 
-* *publish* *[path]*
+*publish* *[path]*
 
   Publishes the input files on the Ethereum Virtual
   Machine File System.
 
 
-* *status* ( *[path-or-uri]* )
+*status* ( *[path-or-uri]* )
 
   Without arguments it returns information about
   data managed by the client,
@@ -189,8 +192,16 @@ Copyright Pellegrino Prevete. AGPL-3.0.
 See also
 ========
 
-* evmfs -h
-* evmfs-get
-* evmfs-publish
+:man:`evmfs-get.js`
+
+  Get sub-command as a standalone command.
+
+:man:`evmfs-publish.js`
+
+  Publish sub-command as a standalone command.
+
+:man:`evmfs-status.js`
+
+  Status sub-command as a standalone command.
 
 .. include:: variables.rst
