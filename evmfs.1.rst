@@ -26,6 +26,10 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
+.. role:: man(strong)
+.. role:: command(strong)
+.. role:: subcommand(strong)
+
 =============
 evmfs
 =============
@@ -40,7 +44,7 @@ Ethereum Virtual Machine File System
 Synopsis
 ========
 
-evmfs *[options]* *command* *[files]*
+:command:`evmfs` *[options]* *command* *[files]*
 
 
 Description
@@ -57,26 +61,26 @@ blockchain networks.
 Commands
 =========
 
-* *get* *[uri]*
+:subcommand:`get` *[uri]*
 
-  Downloads the resource at the input 'evmfs://...' URI.
-  The *-o* (*--output-file* ) must be provided with
-  a file path as argument in order to save the file on
-  the computer and do not print it on standard output.
-
-
-* *publish* *[path]*
-
-  Publishes the input files on the Ethereum Virtual
-  Machine File System.
+Downloads the resource at the input 'evmfs://...' URI.
+The *-o* (*--output-file* ) must be provided with
+a file path as argument in order to save the file on
+the computer and do not print it on standard output.
 
 
-* *status* ( *[path-or-uri]* )
+:subcommand:`publish` *[path]*
 
-  Without arguments it returns information about
-  data managed by the client,
-  with arguments it returns information about
-  the file managed by the client.
+Publishes the input files on the Ethereum Virtual
+Machine File System.
+
+
+:subcommand:`status` ( *[path-or-uri]* )
+
+Without arguments it returns information about
+data managed by the client,
+with arguments it returns information about
+the file managed by the client.
 
 
 Options
