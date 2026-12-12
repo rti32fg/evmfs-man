@@ -26,8 +26,6 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
-:lang: en-US
-
 ================
 evmfs.js.ccget
 ================
