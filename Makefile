@@ -113,6 +113,26 @@ build-gh-pages:
 	    "origin" \
 	      "gh-pages" || \
 	true; \
+	make \
+	  build-pandoc; \
+	rm \
+	  "$${PWD}/"*.1 \
+	  "$${PWD}/"*".1.rst" \
+	  "$${PWD}/"*".rst"; \
+	cd \
+	  "build"; \
+	git \
+	  add \
+	    *".html"; \
+	git \
+ 	  commit \
+	    -a \
+	    -S \
+	    -m \
+	    "Build manual pages."
+
+build-docutils:
+
 	cd \
 	  "build"; \
 	for _file in $(MAN_FILES); do \
@@ -127,19 +147,37 @@ build-gh-pages:
 	rst2html \
 	  "$${PWD}/index.rst" \
 	  "$${PWD}/index.html"; \
-	rm \
-	  "$${PWD}/"*.1 \
-	  "$${PWD}/"*".1.rst" \
-	  "$${PWD}/"*".rst"; \
-	git \
-	  add \
-	    *".html"; \
-	git \
- 	  commit \
-	    -a \
-	    -S \
-	    -m \
-	    "Build manual pages."
+
+build-docutils:
+
+	cd \
+	  "build"; \
+	for _file in $(MAN_FILES); do \
+	  pandoc \
+	    -f \
+	      "man" \
+	    -s \
+	      "$${PWD}/$${_file%.rst}" \
+	    -H \
+	      "$${PWD}/$${_file%.1.rst}.tags.html" \
+	    -H \
+	      "dark-mode.html" \
+	    -o \
+	      "$${PWD}/$${_file%.1.rst}.html"; \
+	done; \
+	pandoc \
+	  -f \
+	    "rst" \
+	  -s \
+	    "$${PWD}/index.rst" \
+	  -H \
+	    "$${PWD}/index.tags.html" \
+	  -H \
+	    "dark-mode.html" \
+	  -V \
+	    title:"" \
+	  -o \
+	    "$${PWD}/index.html"
 
 install-doc:
 
