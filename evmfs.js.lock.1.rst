@@ -20,22 +20,21 @@
    You should have received a copy of the GNU Affero General Public License
    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-
 ==============
-evmfs-get
+evmfs.js.lock
 ==============
 
 --------------------------------------------------------
-Ethereum Virtual Machine File System download program
+Ethereum Virtual Machine File System chunk locker
 --------------------------------------------------------
-:Version: evmfs-get |version|
+:Version: evmfs.js.lock |version|
 :Manual section: 1
 
 
 Synopsis
 ========
 
-evmfs-get *[options]* *-o* *output-file* *address*
+evmfs.js.lock *[options]* *-o* *output-file* *address*
 
 
 Description

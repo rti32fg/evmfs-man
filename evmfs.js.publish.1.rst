@@ -20,22 +20,21 @@
    You should have received a copy of the GNU Affero General Public License
    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-
-==============
-evmfs-get
-==============
+====================
+evmfs.js.publish
+====================
 
 --------------------------------------------------------
-Ethereum Virtual Machine File System download program
+Ethereum Virtual Machine File System chunk publisher
 --------------------------------------------------------
-:Version: evmfs-get |version|
+:Version: evmfs.js.publish |version|
 :Manual section: 1
 
 
 Synopsis
 ========
 
-evmfs-get *[options]* *-o* *output-file* *address*
+evmfs.js.publish *[options]* *-o* *output-file* *address*
 
 
 Description
