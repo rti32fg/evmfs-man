@@ -26,6 +26,10 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
+.. role:: man(strong)
+.. role:: command(strong)
+.. role:: subcommand(strong)
+
 =============
 evmfs
 =============
@@ -40,7 +44,7 @@ Ethereum Virtual Machine File System
 Synopsis
 ========
 
-evmfs *[options]* *command* *[files]*
+:command:`evmfs` *[options]* *command* *[files]*
 
 
 Description
@@ -60,7 +64,7 @@ Commands
 * *get* *[uri]*
 
   Downloads the resource at the input 'evmfs://...' URI.
-  The *-o* (*--output-file* ) must be provided with
+  The *-o* (*--output-file* ) option must be provided with
   a file path as argument in order to save the file on
   the computer and do not print it on standard output.
 
