@@ -44,7 +44,7 @@ Ethereum Virtual Machine File System publishing program
 Synopsis
 ==========
 
-:program:`evmfs-publish` *[options]* *[files]*
+:command:`evmfs-publish` *[options]* *[files]*
 
 
 Description
