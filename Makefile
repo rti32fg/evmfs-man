@@ -270,7 +270,7 @@ build-gh-pages-pandoc:
 	true; \
 	rm \
 	  -vrf \
-	  "$${PWD}/AUTHORS.html" \
+	  "$${PWD}/AUTHORS.temp.html" \
 	  "$${PWD}/index.temp.html"
 
 
