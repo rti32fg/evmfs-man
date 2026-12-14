@@ -118,6 +118,7 @@ build-gh-pages:
 	make \
 	  "build-man"; \
 	cp \
+	  "AUTHORS.rst" \
 	  "index.rst" \
 	  *".html" \
 	  *".css" \
