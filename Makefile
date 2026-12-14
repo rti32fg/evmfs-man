@@ -214,6 +214,8 @@ build-gh-pages-pandoc:
 	    -s \
 	      "$${PWD}/$${_file%.1.rst}.temp.html" \
 	    -V \
+	      title="" \
+	    -V \
 	      maxwidth="80%" \
 	    -o \
 	      "$${PWD}/$${_file%.1.rst}.html" || \
