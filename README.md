@@ -76,7 +76,7 @@ tools is hosted on
 Be aware the mirror could go offline any time as Github and more
 in general all HTTP resources are inherently unstable and censorable.
 
-A package has also been released on NPM as `evm-wallet.js` and
+A package has also been released on NPM as `evmfs` and
 can be installed with
 
 ```bash

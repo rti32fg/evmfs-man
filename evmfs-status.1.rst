@@ -26,6 +26,10 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
+.. role:: man(strong)
+.. role:: command(strong)
+.. role:: subcommand(strong)
+
 ==================
 evmfs-status
 ==================

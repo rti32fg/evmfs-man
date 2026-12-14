@@ -63,10 +63,10 @@ Commands
 
 :subcommand:`get` *[uri]*
 
-Downloads the resource at the input 'evmfs://...' URI.
-The *-o* (*--output-file* ) must be provided with
-a file path as argument in order to save the file on
-the computer and do not print it on standard output.
+  Downloads the resource at the input 'evmfs://...' URI.
+  The *-o* (*--output-file* ) option must be provided with
+  a file path as argument in order to save the file on
+  the computer and do not print it on standard output.
 
 
 :subcommand:`publish` *[path]*

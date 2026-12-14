@@ -24,6 +24,7 @@
 #    along with this program.
 #    If not, see <https://www.gnu.org/licenses/>.
 
+SHELL ?= bash
 _VERSION ?= 0.0.25
 _PROJECT=evmfs
 _MAN_DOMAIN ?= $(_PROJECT).man.humaninstrumentalityproject.org
@@ -243,8 +244,34 @@ build-gh-pages-pandoc:
 	  -o \
 	    "$${PWD}/index.html" || \
 	true; \
+	rst2html \
+	  --initial-header-level=2 \
+	  "$${PWD}/AUTHORS.rst" \
+	  "$${PWD}/AUTHORS.html"; \
+	pandoc \
+	  --verbose \
+	  -M \
+	    "en" \
+	  -f \
+	    "html" \
+	  -H \
+	    "$${PWD}/AUTHORS.tags.html" \
+	  -H \
+	    "dark-mode.css" \
+	  -V \
+	    title="" \
+	  -V \
+	    maxwidth="80%" \
+	  -s \
+	    "$${PWD}/AUTHORS.temp.html" \
+	  -o \
+	    "$${PWD}/AUTHORS.html" || \
+	true; \
 	rm \
+	  -vrf \
+	  "$${PWD}/AUTHORS.html" \
 	  "$${PWD}/index.temp.html"
+
 
 install-doc:
 
