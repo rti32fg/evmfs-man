@@ -26,6 +26,8 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
+.. role:: man(strong)
+.. role:: command(strong)
 
 ==============
 evmfs-get
@@ -41,7 +43,7 @@ Ethereum Virtual Machine File System download program
 Synopsis
 ========
 
-evmfs-get *[options]* *-o* *output-file* *address*
+:command:`evmfs-get` *[options]* *-o* *output-file* *address*
 
 
 Description
@@ -58,13 +60,13 @@ The list of supported networks can be
 consulted using *evm-chains-info*.
 Public EVMFS contracts' deployments' networks,
 versions and addresses available in this EVMFS
-install can be consulted using *evm-deployment-networks*,
-*evm-deployment-versions* and *evm-deployment-address*.
+install can be consulted using :command:`evm-deployment-networks`,
+:command:`evm-deployment-versions` and :command:`evm-deployment-address`.
 So for example to list all the public deployments'
 addresses for the *FileSystem* EVMFS contract
 one can type:
 
-evm-deployment-address *-a* *evmfs* *FileSystem*
+:command:`evm-deployment-address` *-a* *evmfs* *FileSystem*
 
 For further options, like for example
 how to configure user-defined private
@@ -74,56 +76,122 @@ EVMFS deployments, refer to those programs' manuals.
 Options
 =======
 
--o output-file          Name of the file in which to save
-                        the downloaded resource.
--m call-method          Can be standalone or 'bulk'.
--r retries-max          Maximum number of retries before
-                        failing.
--P tasks-parallel       Tasks to perform in parallel.
+-o output-file, --output-file path
+
+  Name of the file in which to save
+  the downloaded resource.
+
+
+-m call-method, --call-method method
+
+  Can be standalone or 'bulk'.
+
+
+-r retries-max, --retries-max number
+
+  Maximum number of retries before
+  failing.
+
+
+-P tasks-parallel, --tasks-parallel number
+
+  Tasks to perform in parallel.
 
 
 Contract options
 =================
 
--A fs-address           Address of the EVM file system
-                        on the network.
--B ll-address           Address of the Length Lock contract
-                        on the network.
--C ccfs-address         Address of the CrossChainFileSystem
-                        contract on the network.
--V fs-version           Version of the target EVM file
-                        system.
+-A fs-address, --fs-address address
+
+  Address of the EVM file system
+  on the network.
+
+
+-B ll-address, --ll-address address
+
+  Address of the Length Lock contract
+  on the network.
+
+
+-C ccfs-address, --ccfs-address address
+
+  Address of the CrossChainFileSystem
+  contract on the network.
+
+
+-V fs-version, --fs-version version
+
+  Version of the target EVM file
+  system.
 
 
 LibEVM options
 ================
 
--u                      Whether to retrieve file system
-                        address from user directory or custom
-                        deployment.
--d deployments-dir      Contracts deployments directory.
--n network              EVM network name (${_networks[*]}).
+-u, --user-level
+
+  Whether to retrieve file system
+  address from user directory or custom
+  deployment.
+
+
+-d deployments-dir, --deployments-dir path
+
+  Contracts deployments directory.
+
+
+-n network, --network network
+
+  EVM network name, chain ID or RPC url.
 
 
 Credentials options
 ====================
 
--N wallet-name          Wallet name.
--w wallet-path          Wallet path.
--p wallet-password      Wallet password.
--s wallet-seed          Wallet seed path.
--k api-key              Etherscan-like service key.
+-N wallet-name, --wallet-name name
+
+  Wallet name.
+
+
+-w wallet-path, --wallet-path path
+
+  Wallet path.
+
+
+-p wallet-password, --wallet-password path
+
+  Wallet password.
+
+
+-s wallet-seed, --wallet-seed path
+
+  Wallet seed path.
+
+
+-k api-key, --api-key path
+
+  Etherscan-like service key.
 
 
 Application options
 ====================
 
--W cache-dir            Location where to temporary store
-                        the downloaded resource chunks.
+-W cache-dir, --cache-dir path
 
--h                      Displays help message.
--c                      Enable color output
--v                      Enable verbose output
+  Location where to temporary store
+  the downloaded resource chunks.
+
+-h, --help
+
+  Displays help message.
+
+-c, --color
+
+  Enable color output.
+
+-v, --verbose
+
+  Enable verbose output.
 
 
 Bugs
@@ -140,10 +208,33 @@ Copyright Pellegrino Prevete. AGPL-3.0.
 See also
 ========
 
-* evmfs
-* evmfs-publish
-* evmfs-status
-* evm-wallet
-* evm-contract-call
+:man:`evmfs`
+
+  evmfs is the reference implementation of the
+  Ethereum Virtual Machine File System (EVMFS),
+  a distributed, undeletable, uncensorable,
+  network-indipendent file system running
+  on Ethereum Virtual Machine (EVM) compatible
+  blockchain networks.
+
+:man:`evmfs-publish`
+
+  Program used to publish (upload) files on the
+  Ethereum Virtual Machine File System (EVMFS).
+
+:man:`evmfs-status`
+
+  Program used to get information about the status
+  of operations on the
+  Ethereum Virtual Machine File System (EVMFS).
+
+:man:`evm-wallet`
+
+  Ethereum Virtual Machine (EVM) compatible
+  networks' cryptocurrency wallet.
+
+:man:`evm-contract-call`
+
+  Runs a smart contract function.
 
 .. include:: variables.rst

@@ -61,7 +61,7 @@ blockchain networks.
 Commands
 =========
 
-* *get* *[uri]*
+:subcommand:`get` *[uri]*
 
   Downloads the resource at the input 'evmfs://...' URI.
   The *-o* (*--output-file* ) option must be provided with
@@ -69,18 +69,18 @@ Commands
   the computer and do not print it on standard output.
 
 
-* *publish* *[path]*
+:subcommand:`publish` *[path]*
 
-  Publishes the input files on the Ethereum Virtual
-  Machine File System.
+Publishes the input files on the Ethereum Virtual
+Machine File System.
 
 
-* *status* ( *[path-or-uri]* )
+:subcommand:`status` ( *[path-or-uri]* )
 
-  Without arguments it returns information about
-  data managed by the client,
-  with arguments it returns information about
-  the file managed by the client.
+Without arguments it returns information about
+data managed by the client,
+with arguments it returns information about
+the file managed by the client.
 
 
 Options
